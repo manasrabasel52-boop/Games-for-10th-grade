@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ركن الألعاب والتحديات</title>
+<style>
+:root{--bg:#f5f3ff;--card:#fff;--text:#1e1b3a;--muted:#6b6890;--accent:#6d4aff;--accent-t:#fff;--ok:#16a34a;--bad:#dc2626;--line:#e3dfff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13112a;--card:#1f1c3d;--text:#f0eeff;--muted:#a9a5d1;--accent:#8b6cff;--line:#343061}}
+:root[data-theme="dark"]{--bg:#13112a;--card:#1f1c3d;--text:#f0eeff;--muted:#a9a5d1;--accent:#8b6cff;--line:#343061}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 10px;font-size:1.4rem;text-align:center}
+nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+nav button{flex:1 0 auto;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+main{max-width:560px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.card h2{margin:0 0 8px;font-size:1.15rem}
+.muted{color:var(--muted);font-size:.9rem}
+.btn{display:inline-block;border:0;background:var(--accent);color:var(--accent-t);padding:10px 22px;border-radius:12px;font:inherit;cursor:pointer;margin-top:10px}
+.opt{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;font:inherit;cursor:pointer;text-align:right}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.tile{aspect-ratio:1;border:1px solid var(--line);background:var(--accent);color:transparent;border-radius:12px;font-size:1.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.tile.open{background:var(--bg);color:inherit}
+.tile.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+input[type=number]{width:120px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;text-align:center}
+.big{font-size:2.4rem;font-weight:700;margin:6px 0}
+.tap{width:150px;height:150px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-t);font:inherit;font-size:1.2rem;cursor:pointer;margin:10px 0}
+.tap:active{transform:scale(.94)}
+.list{text-align:right;padding-inline-start:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:12px auto}
+.cell{aspect-ratio:1;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;font-size:2rem;font-weight:700;cursor:pointer;padding:0;font-family:inherit}
+.rps{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.rps button{font-size:2.2rem;width:84px;height:84px;border-radius:16px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.rps button:active{transform:scale(.92)}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+input[type=text]{width:160px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;text-align:center}
+section[hidden]{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>🎮 ركن الألعاب والتحديات</h1>
+<nav id="tabs">
+<button data-t="quiz" class="on">❓ الأسئلة</button>
+<button data-t="mem">🧠 الذاكرة</button>
+<button data-t="guess">🔢 خمّن الرقم</button>
+<button data-t="speed">⚡ السرعة</button>
+<button data-t="rps">✂️ حجر ورقة مقص</button>
+<button data-t="ttt">❌ إكس-أو</button>
+<button data-t="math">➗ رياضيات</button>
+<button data-t="word">🔤 رتّب الحروف</button>
+<button data-t="chal">🏆 تحديات</button>
+</nav>
+</header>
+<main>
+
+<section id="quiz"></section>
+
+<section id="mem" hidden>
+<div class="card">
+<h2>لعبة الذاكرة</h2>
+<p class="muted">اقلب البطاقات وابحث عن الأزواج المتطابقة.</p>
+<div>عدد المحاولات: <b id="mv">0</b></div>
+<div class="grid" id="mg"></div>
+<button class="btn" id="mr">لعبة جديدة</button>
+</div>
+</section>
+
+<section id="guess" hidden>
+<div class="card">
+<h2>خمّن الرقم</h2>
+<p class="muted">فكّرتُ في رقم بين 1 و100. هل تستطيع تخمينه؟</p>
+<input type="number" id="gi" min="1" max="100" inputmode="numeric">
+<button class="btn" id="gb">خمّن</button>
+<p id="gm" class="big" style="font-size:1.1rem"></p>
+<div class="muted">المحاولات: <b id="gc">0</b></div>
+<button class="btn" id="gr">لعبة جديدة</button>
+</div>
+</section>
+
+<section id="speed" hidden>
+<div class="card">
+<h2>تحدي السرعة</h2>
+<p class="muted">اضغط على الزر أكبر عدد من المرات خلال 10 ثوانٍ.</p>
+<div class="big" id="st">10</div>
+<button class="tap" id="sb">ابدأ</button>
+<div>النقاط: <b id="sc">0</b> — أفضل نتيجة: <b id="sbest">0</b></div>
+</div>
+</section>
+
+<section id="rps" hidden>
+<div class="card">
+<h2>حجر، ورقة، مقص</h2>
+<p class="muted">اختر وواجه الحاسوب!</p>
+<div class="rps"><button data-i="0">🪨</button><button data-i="1">📄</button><button data-i="2">✂️</button></div>
+<div class="big" style="font-size:1.3rem" id="rm">اختر حركتك</div>
+<div>أنت: <b id="rw">0</b> — الحاسوب: <b id="rl">0</b> — تعادل: <b id="rd">0</b></div>
+</div>
+</section>
+
+<section id="ttt" hidden>
+<div class="card">
+<h2>إكس-أو ضد الحاسوب</h2>
+<p class="muted" id="tm"></p>
+<div class="grid3" id="tg"></div>
+<button class="btn" id="tr">لعبة جديدة</button>
+</div>
+</section>
+
+<section id="math" hidden>
+<div class="card">
+<h2>تحدي الرياضيات</h2>
+<p class="muted">حلّ أكبر عدد من العمليات خلال 30 ثانية.</p>
+<div>الوقت: <b id="mt">30</b> — النقاط: <b id="ms">0</b></div>
+<div class="big" id="mq" dir="ltr">؟</div>
+<div class="row"><input type="number" id="mi" inputmode="numeric" disabled><button class="btn" id="mok" style="margin:0">تأكيد</button></div>
+<button class="btn" id="mgo">ابدأ</button>
+<p class="muted" id="mm"></p>
+</div>
+</section>
+
+<section id="word" hidden>
+<div class="card">
+<h2>رتّب الحروف</h2>
+<p class="muted">كوّن الكلمة الصحيحة من الحروف المبعثرة.</p>
+<div class="big" id="wq">—</div>
+<div class="row"><input type="text" id="wi" autocomplete="off"><button class="btn" id="wok" style="margin:0">تحقق</button></div>
+<div class="row"><button class="btn" id="wsk">تخطَّ</button></div>
+<p id="wm" class="muted"></p>
+<div>النقاط: <b id="ws">0</b></div>
+</div>
+</section>
+
+<section id="chal" hidden>
+<div class="card">
+<h2>تحديات خارج الشاشة</h2>
+<p class="muted">اضغط على الزر للحصول على تحدٍّ عشوائي.</p>
+<div class="big" style="font-size:1.2rem" id="ct">اضغط للبدء 👇</div>
+<button class="btn" id="cb">تحدٍّ جديد</button>
+</div>
+</section>
+
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* Tabs */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.t);
+});
+
+/* Quiz */
+const Q=[
+["ما عاصمة اليابان؟","طوكيو",["كيوتو","أوساكا","سيول"]],
+["كم عدد كواكب المجموعة الشمسية؟","8",["7","9","10"]],
+["ما أكبر محيط في العالم؟","الهادئ",["الأطلسي","الهندي","المتجمد الشمالي"]],
+["من رسم لوحة الموناليزا؟","ليوناردو دا فينشي",["فان غوخ","بيكاسو","مايكل أنجلو"]],
+["ما أسرع حيوان بري؟","الفهد",["الأسد","الحصان","الغزال"]],
+["كم عدد أضلاع المسدس؟","6",["5","7","8"]],
+["ما الغاز الذي نحتاجه للتنفس؟","الأكسجين",["النيتروجين","الهيليوم","ثاني أكسيد الكربون"]],
+["ما أكبر دولة في العالم مساحةً؟","روسيا",["كندا","الصين","الولايات المتحدة"]]
+];
+let qi=0,qs=0,qd=false,qo=[];
+function quizStart(){qo=shuffle(Q);qi=0;qs=0;quizShow()}
+function quizShow(){
+  const box=$('#quiz');
+  if(qi>=qo.length){
+    box.innerHTML=`<div class="card"><h2>انتهت الأسئلة 🎉</h2><div class="big">${qs} / ${qo.length}</div><p class="muted">${qs===qo.length?'ممتاز! علامة كاملة!':qs>=qo.length/2?'أداء جيد، حاول مرة أخرى للتحسّن.':'لا بأس، جرّب مرة أخرى.'}</p><button class="btn" id="qr">أعد المحاولة</button></div>`;
+    $('#qr').onclick=quizStart;return;
+  }
+  const [q,a,w]=qo[qi];qd=false;
+  box.innerHTML=`<div class="card"><div class="muted">السؤال ${qi+1} من ${qo.length} — النقاط: ${qs}</div><div class="bar"><i style="width:${qi/qo.length*100}%"></i></div><h2>${q}</h2><div id="qopts"></div></div>`;
+  shuffle([a,...w]).forEach(t=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=t;
+    b.onclick=()=>{
+      if(qd)return;qd=true;
+      if(t===a){qs++;b.classList.add('ok')}else{b.classList.add('bad');
+        [...document.querySelectorAll('.opt')].find(x=>x.textContent===a).classList.add('ok')}
+      setTimeout(()=>{qi++;quizShow()},1100);
+    };
+    $('#qopts').appendChild(b);
+  });
+}
+quizStart();
+
+/* Memory */
+let first=null,lock=false,moves=0,pairs=0;
+function memStart(){
+  const e=['🐱','🚀','🍕','⚽','🎸','🌙','🦊','🍓'];
+  moves=0;pairs=0;first=null;lock=false;$('#mv').textContent=0;
+  const g=$('#mg');g.innerHTML='';
+  shuffle([...e,...e]).forEach(s=>{
+    const t=document.createElement('button');t.className='tile';t.textContent=s;t.dataset.s=s;
+    t.onclick=()=>{
+      if(lock||t.classList.contains('open')||t.classList.contains('done'))return;
+      t.classList.add('open');
+      if(!first){first=t;return}
+      moves++;$('#mv').textContent=moves;
+      if(first.dataset.s===s){
+        first.classList.replace('open','done');t.classList.replace('open','done');first=null;pairs++;
+        if(pairs===8)setTimeout(()=>alert('أحسنت! أنهيت اللعبة في '+moves+' محاولة 🎉'),300);
+      }else{
+        lock=true;const f=first;first=null;
+        setTimeout(()=>{f.classList.remove('open');t.classList.remove('open');lock=false},800);
+      }
+    };
+    g.appendChild(t);
+  });
+}
+$('#mr').onclick=memStart;memStart();
+
+/* Guess */
+let secret,tries;
+function gStart(){secret=1+Math.floor(Math.random()*100);tries=0;$('#gc').textContent=0;$('#gm').textContent='';$('#gi').value='';$('#gi').disabled=false;$('#gb').disabled=false}
+$('#gb').onclick=()=>{
+  const v=parseInt($('#gi').value,10);
+  if(!(v>=1&&v<=100)){$('#gm').textContent='أدخل رقماً بين 1 و100';return}
+  tries++;$('#gc').textContent=tries;
+  if(v===secret){$('#gm').textContent='🎉 صحيح! الرقم هو '+secret;$('#gi').disabled=true;$('#gb').disabled=true}
+  else $('#gm').textContent=v<secret?'⬆️ الرقم أكبر':'⬇️ الرقم أصغر';
+  $('#gi').select();
+};
+$('#gr').onclick=gStart;gStart();
+
+/* Speed */
+let sc=0,run=false,tm,best=0;
+try{best=parseInt(localStorage.getItem('speedBest')||'0',10)||0}catch(e){}
+$('#sbest').textContent=best;
+$('#sb').onclick=()=>{
+  if(!run){
+    run=true;sc=1;let t=10;$('#sc').textContent=sc;$('#st').textContent=t;$('#sb').textContent='اضغط!';
+    tm=setInterval(()=>{
+      t--;$('#st').textContent=t;
+      if(t<=0){
+        clearInterval(tm);run=false;$('#sb').textContent='ابدأ من جديد';
+        if(sc>best){best=sc;$('#sbest').textContent=best;try{localStorage.setItem('speedBest',String(best))}catch(e){}}
+      }
+    },1000);
+  }else{sc++;$('#sc').textContent=sc}
+};
+
+/* Rock Paper Scissors */
+let rw=0,rl=0,rd=0;
+document.querySelectorAll('.rps button').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i,c=Math.floor(Math.random()*3),e=['🪨','📄','✂️'];let m;
+  if(i===c){rd++;m='تعادل 🤝'}else if((i-c+3)%3===1){rw++;m='ربحت! 🎉'}else{rl++;m='خسرت 😅'}
+  $('#rm').textContent=e[i]+' ضد '+e[c]+' — '+m;
+  $('#rw').textContent=rw;$('#rl').textContent=rl;$('#rd').textContent=rd;
+});
+
+/* Tic Tac Toe */
+const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let tb,tover;
+const won=p=>L.some(l=>l.every(i=>tb[i]===p));
+function tDraw(){const g=$('#tg');g.innerHTML='';tb.forEach((v,i)=>{const c=document.createElement('button');c.className='cell';c.textContent=v;c.onclick=()=>tPlay(i);g.appendChild(c)})}
+function tStart(){tb=Array(9).fill('');tover=false;$('#tm').textContent='دورك: أنت X';tDraw()}
+function tEnd(p){
+  let r=null;
+  if(won(p))r=p==='X'?'🎉 فزت!':'😅 فاز الحاسوب';
+  else if(tb.every(v=>v))r='🤝 تعادل';
+  if(r){tover=true;$('#tm').textContent=r}
+  tDraw();return !!r;
+}
+function tFind(p){for(const l of L){const v=l.map(i=>tb[i]);if(v.filter(x=>x===p).length===2&&v.includes(''))return l[v.indexOf('')]}return -1}
+function tAi(){
+  let m=tFind('O');if(m<0)m=tFind('X');if(m<0&&!tb[4])m=4;
+  if(m<0){const e=tb.map((v,i)=>v?-1:i).filter(i=>i>=0);m=e[Math.floor(Math.random()*e.length)]}
+  return m;
+}
+function tPlay(i){if(tover||tb[i])return;tb[i]='X';if(tEnd('X'))return;tb[tAi()]='O';tEnd('O')}
+$('#tr').onclick=tStart;tStart();
+
+/* Math challenge */
+let msc=0,mans=0,mrun=false,mint;
+function mNext(){
+  const a=2+Math.floor(Math.random()*11),b=2+Math.floor(Math.random()*11),o=['+','-','×'][Math.floor(Math.random()*3)];
+  mans=o==='+'?a+b:o==='-'?a-b:a*b;
+  $('#mq').textContent=a+' '+o+' '+b+' = ?';$('#mi').value='';$('#mi').focus();
+}
+function mCheck(){
+  if(!mrun)return;
+  if(parseInt($('#mi').value,10)===mans){msc++;$('#ms').textContent=msc}
+  mNext();
+}
+$('#mgo').onclick=()=>{
+  clearInterval(mint);msc=0;mrun=true;let t=30;
+  $('#ms').textContent=0;$('#mt').textContent=t;$('#mm').textContent='';$('#mi').disabled=false;mNext();
+  mint=setInterval(()=>{
+    t--;$('#mt').textContent=t;
+    if(t<=0){clearInterval(mint);mrun=false;$('#mi').disabled=true;$('#mq').textContent='؟';$('#mm').textContent='انتهى الوقت! نتيجتك: '+msc}
+  },1000);
+};
+$('#mok').onclick=mCheck;
+$('#mi').addEventListener('keydown',e=>{if(e.key==='Enter')mCheck()});
+
+/* Word scramble */
+const W=['مدرسة','كتاب','سيارة','حاسوب','طائرة','مكتبة','حديقة','مدينة','قلم','شمس'];
+let wpool=[],wcur='',wsc=0;
+function wNext(){
+  if(!wpool.length)wpool=shuffle(W);
+  wcur=wpool.pop();let s;
+  do{s=shuffle([...wcur]).join('')}while(s===wcur);
+  $('#wq').textContent=[...s].join(' ');$('#wi').value='';
+}
+function wCheck(){
+  if($('#wi').value.trim()===wcur){wsc++;$('#ws').textContent=wsc;$('#wm').textContent='✅ إجابة صحيحة!';wNext()}
+  else $('#wm').textContent='❌ حاول مرة أخرى';
+}
+$('#wok').onclick=wCheck;
+$('#wi').addEventListener('keydown',e=>{if(e.key==='Enter')wCheck()});
+$('#wsk').onclick=()=>{$('#wm').textContent='الكلمة كانت: '+wcur;wNext()};
+wNext();
+
+/* Challenges */
+const C=["اشرب كوب ماء الآن 💧","تحدَّ نفسك: 20 تمرين ضغط أو قرفصاء 💪","اكتب 3 أشياء تشعر بالامتنان لها 📝","تعلّم كلمة جديدة بلغة أخرى 🌍","اتصل بصديق قديم وسلّم عليه 📞","قف على قدم واحدة لمدة 30 ثانية ⚖️","ارسم شيئاً من حولك في دقيقتين ✏️","رتّب مكتبك في 5 دقائق 🧹","احفظ معلومة جديدة وأخبر بها أحداً 🧠","امشِ 10 دقائق في الخارج 🚶"];
+let lastC=-1;
+$('#cb').onclick=()=>{let i;do{i=Math.floor(Math.random()*C.length)}while(i===lastC);lastC=i;$('#ct').textContent=C[i]};
+</script>
+</body>
+</html>
